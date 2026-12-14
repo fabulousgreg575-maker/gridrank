@@ -89,8 +89,32 @@
           scanResult.scrollIntoView({ behavior: "smooth", block: "nearest" });
         })
         .catch(function () {
-          scanMsg.textContent = "The scan did not go through. Check the names and try again.";
-          scanMsg.className = "form-msg err";
+          /* No scan backend on this host (e.g. static preview): show a
+             clearly labeled sample so the preview still demonstrates. */
+          var ranks = [null, 14, 9, 16, null, 11, 5, 3, 6, 12, 4, 2, 1, 2, 5,
+            8, 3, 1, 3, 9, 13, 6, 4, 7, 15];
+          var ranked = ranks.filter(function (r) { return r !== null; });
+          var avg = ranked.reduce(function (a, b) { return a + b; }, 0) / ranked.length;
+          var top3 = Math.round(100 * ranks.filter(function (r) {
+            return r !== null && r <= 3;
+          }).length / ranks.length);
+          scanResult.hidden = false;
+          renderPins(document.getElementById("scan-grid"), ranks, 5);
+          var tag = document.getElementById("scan-tag");
+          tag.textContent = "Sample data";
+          tag.className = "sample-tag";
+          document.getElementById("scan-title").textContent =
+            business + " — “" + keyword + "”";
+          document.getElementById("stat-avg").textContent = avg.toFixed(1);
+          document.getElementById("stat-top3").textContent = top3 + "%";
+          document.getElementById("stat-ranked").textContent =
+            ranked.length + " of " + ranks.length;
+          document.getElementById("scan-rival").textContent =
+            "Sample only. A live scan names the rival who owns your weak spots.";
+          scanMsg.textContent =
+            "This is sample data so you can see how a scan looks. Live scans turn on when the data key is connected.";
+          scanMsg.className = "form-msg ok";
+          scanResult.scrollIntoView({ behavior: "smooth", block: "nearest" });
         })
         .finally(function () {
           btn.disabled = false;
