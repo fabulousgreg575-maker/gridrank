@@ -376,3 +376,78 @@
   var year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 })();
+
+/* matt's touches: scroll reveal, count-up stats, header depth, price flip */
+(function () {
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* header shadow on scroll */
+  var header = document.querySelector("header.site");
+  if (header) {
+    var onScroll = function () {
+      header.classList.toggle("scrolled", window.scrollY > 24);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  /* reveal sections as they enter */
+  var targets = document.querySelectorAll(
+    "section .intro, .steps > div, .three > div, .bento .cell, .plan, .fix-list li, .report, .faq details, .band .wrap > div"
+  );
+  if (!reduced && "IntersectionObserver" in window) {
+    targets.forEach(function (el, i) {
+      el.classList.add("reveal");
+      el.style.transitionDelay = (i % 3) * 70 + "ms";
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add("in");
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    targets.forEach(function (el) { io.observe(el); });
+  }
+
+  /* count the sample stats up when the panel arrives */
+  function countUp(el) {
+    var text = el.textContent.trim();
+    var m = text.match(/^#?([\d.]+)(%?)$/);
+    if (!m || reduced) return;
+    var end = parseFloat(m[1]), suffix = m[2], prefix = text.charAt(0) === "#" ? "#" : "";
+    var decimals = (m[1].split(".")[1] || "").length;
+    var start = null, dur = 1100;
+    function frame(t) {
+      if (!start) start = t;
+      var p = Math.min(1, (t - start) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = prefix + (end * eased).toFixed(decimals) + suffix;
+      if (p < 1) requestAnimationFrame(frame);
+      else el.textContent = text;
+    }
+    requestAnimationFrame(frame);
+  }
+  var stats = document.querySelectorAll(".stat b");
+  if (stats.length && "IntersectionObserver" in window) {
+    var so = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { countUp(e.target); so.unobserve(e.target); }
+      });
+    }, { threshold: 0.4 });
+    stats.forEach(function (el) { so.observe(el); });
+  }
+
+  /* price flip when the billing toggle changes */
+  document.querySelectorAll(".toggle button").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll(".plan .price").forEach(function (price) {
+        price.classList.remove("flip");
+        void price.offsetWidth;
+        price.classList.add("flip");
+      });
+    });
+  });
+})();
