@@ -256,26 +256,33 @@ nav.main a:hover::after,nav.main button:hover::after{right:0}
 ::-webkit-scrollbar-thumb:hover{background:#059669}
 html{scrollbar-color:#14532d #04120c}
 
-/* green as the brand identity, flat colour only (Red, 14 Dec) */
-header.site{border-bottom:2px solid #10b981}
-.logo{color:#f5efe0}.logo .mark i{background:#10b981}
-.intro h2::after{content:"";display:block;width:56px;height:5px;border-radius:3px;background:#10b981;margin-top:18px}
-.intro.center h2::after{margin-inline:auto}
-.stat b{color:#34d399}
-.stat{border-color:rgba(16,185,129,.4)}
-.steps .num,.fix-list .rank{color:#34d399}
-.fix-list li{border-left:4px solid #10b981}
-.bento .icon{background:#10b981;color:#04120c;border-color:#10b981}
-.plan.featured .price{color:#34d399}
-.plan .tag{background:#10b981;color:#04120c}
-.toggle{border-color:rgba(16,185,129,.5)}
-.faq details[open]{border-color:#10b981}
-.sample-tag.live-tag{background:#10b981}
-.side-item.active{background:#0a2e1e;border-color:#10b981}
-thead th{background:#06281a;color:#6ee7b7}
-td.us{color:#34d399}
-footer.site{border-top:2px solid #10b981}
-footer.site a:hover{color:#34d399}
-.hero .fineprint{color:#a7f3d0}
-.view-head h1{color:#f5efe0}
-.card,.calc form,.calc-out{border-top:4px solid #10b981}
+
+/* grain, not green (Red, 14 Dec): film grain carries the texture,
+   green stays only where it works — buttons, slats, top pins, checks */
+body::before{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");opacity:.09;mix-blend-mode:overlay}
+.hero::before,.page-hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");opacity:.16;mix-blend-mode:overlay}
+section.alt,.band,.card,.plan,.bento .cell,.steps>div,.three>div,.fix-list li,.faq details,.calc form,.calc-out{
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");background-blend-mode:overlay}
+.band{background-color:#071a12;border-block:1px solid var(--line)}
+.report{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");background-blend-mode:multiply}
+/* neutralise the green identity layer */
+header.site{border-bottom:1px solid var(--line)}
+footer.site{border-top:1px solid var(--line)}
+.intro h2::after{content:none}
+.stat b{color:var(--cream)}
+.stat{border-color:var(--line)}
+.fix-list li{border-left:1px solid var(--line)}
+.fix-list .rank{color:var(--amber)}
+.bento .icon{background:rgba(245,239,224,.07);color:var(--cream);border-color:var(--line2)}
+.plan.featured{border-color:var(--line2);background:var(--panel2);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.plan.featured .price{color:var(--cream)}
+.plan .tag{background:var(--amber);color:#241300}
+.toggle{border-color:var(--line2)}
+.faq details[open]{border-color:var(--line2)}
+thead th{background:#0d1a13;color:var(--cream)}
+td.us{color:#d8e4d9}
+.hero .fineprint{color:#c4d4c7}
+.card,.calc form,.calc-out{border-top:1px solid var(--line)}
+.side-item.active{background:rgba(245,239,224,.08);border-color:var(--line2)}
