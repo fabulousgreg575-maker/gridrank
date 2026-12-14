@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GridRank — Google Maps rank tracker, flat price, no credits</title>
+<meta name="description" content="See where your business ranks on Google Maps, street by street. Flat monthly price, no credits, nothing expires, white-label reports on every plan. Free 5x5 scan, no signup.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Public+Sans:wght@400;550;650;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="/"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>GridRank</a>
+    <nav class="main">
+      <a href="#how">How it works</a>
+      <a href="#compare">Compare</a>
+      <a href="#pricing">Pricing</a>
+      <a href="/local-falcon-alternative.html">Local Falcon alternative</a>
+      <a href="/geo-grid-rank-tracker.html">Geo-grid guide</a>
+    </nav>
+    <a class="btn small" href="#scan">Free scan</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>You are #1 on your street. Invisible across town.</h1>
+      <p class="lede">Google Maps results change based on where the searcher stands. GridRank checks your rank at points all over your area and shows you the map, so you can see exactly where you win and where you vanish.</p>
+      <div class="actions">
+        <a class="btn" href="#scan">Run a free scan</a>
+        <a class="btn ghost" href="#pricing">See flat pricing</a>
+      </div>
+      <p class="fineprint">Free 5×5 scan, no signup. Flat price after that. No credits, and nothing expires.</p>
+    </div>
+    <div class="map-panel" aria-label="Sample rank heatmap">
+      <div class="map-head"><strong>“plumber” — rank by street</strong><span class="sample-tag">Sample data</span></div>
+      <div class="map-body"><div id="hero-grid" class="pin-grid g7"></div></div>
+      <div class="legend">
+        <span><i class="t"></i>#1–3, customers see you</span>
+        <span><i class="m"></i>#4–10</span>
+        <span><i class="l"></i>#11–20</span>
+        <span><i class="n"></i>Not found</span>
+      </div>
+      <div class="map-foot">
+        <span><b>1.4</b> average rank where found</span>
+        <span><b>31%</b> of the map in the top 3</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="how">
+  <div class="wrap">
+    <div class="intro">
+      <h2>One rank number lies to you</h2>
+      <p>Most rank trackers check from one spot and give you one number. But a customer two miles away sees a different list. That is why the phone can be quiet even when your tracker says #1.</p>
+    </div>
+    <div class="steps">
+      <div><div class="num">1</div><h3>We check the whole map</h3><p>GridRank searches your keyword from points spread across your area, like a customer standing on each street.</p></div>
+      <div><div class="num">2</div><h3>You see where you stand</h3><p>Every point shows your rank. Green means the top 3, where the calls come from. Red means a rival owns that street.</p></div>
+      <div><div class="num">3</div><h3>You get a fix list</h3><p>Not just a map. GridRank names the rival beating you in the weak spots and what to fix first, like reviews, photos, or categories.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Built against the credit trap</h2>
+      <p>The big grid trackers sell credits. Every scan point costs one, unused credits vanish each month, and white-label client reports sit behind the top plan. GridRank does it the plain way.</p>
+    </div>
+    <div class="three">
+      <div><h3>Flat price</h3><p>One monthly price for your locations. Scan on schedule without counting points or doing credit math.</p></div>
+      <div><h3>Nothing expires</h3><p>No credits, so nothing to lose at the end of the month. Quiet month? Your plan is still your plan.</p></div>
+      <div><h3>White-label from day one</h3><p>Client report links carry your brand on every plan, starting at $29. Not locked behind a $199.99 tier.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="scan">
+  <div class="wrap">
+    <div class="scan-box">
+      <div>
+        <h2>Run a free scan</h2>
+        <p style="color:var(--ink-2);margin-top:14px">Type your business, the words customers search, and your city. We check 25 points around you and draw the map. No signup, no card.</p>
+        <form id="scan-form">
+          <div class="field"><label for="scan-business">Business name</label>
+            <input type="text" id="scan-business" placeholder="e.g. Clarke Kent Plumbing" autocomplete="organization" required></div>
+          <div class="field"><label for="scan-keyword">Keyword customers search</label>
+            <input type="text" id="scan-keyword" placeholder="e.g. plumber" required></div>
+          <div class="field"><label for="scan-city">City</label>
+            <input type="text" id="scan-city" placeholder="e.g. Austin, TX" autocomplete="address-level2" required></div>
+          <button class="btn" type="submit">Run my free scan</button>
+          <p class="form-msg" id="scan-msg" role="status"></p>
+        </form>
+      </div>
+      <div class="map-panel" id="scan-result" hidden>
+        <div class="map-head"><strong id="scan-title">Your scan</strong><span class="sample-tag" id="scan-tag">Sample data</span></div>
+        <div class="map-body"><div id="scan-grid" class="pin-grid g5"></div></div>
+        <div class="map-foot">
+          <span><b id="stat-avg">—</b> average rank</span>
+          <span><b id="stat-top3">—</b> of the map in the top 3</span>
+          <span><b id="stat-ranked">—</b> points ranked</span>
+        </div>
+        <p style="padding:0 18px 16px;margin:0;color:var(--ink-2)" id="scan-rival"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="compare">
+  <div class="wrap">
+    <div class="intro">
+      <h2>GridRank vs the credit tools</h2>
+      <p>Honest table. Prices checked in December 2026 — check the other sites for their current numbers before you buy anything.</p>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th></th><th>GridRank</th><th>Local Falcon</th><th>BrightLocal</th><th>Whitespark Grids</th></tr></thead>
+        <tbody>
+          <tr><th>Price</th><td class="us">$29–$99/mo flat</td><td>$24.99–$199.99/mo</td><td>From $41/mo, 1 location</td><td>From $10/mo</td></tr>
+          <tr><th>How you pay</th><td class="us">Per location band. No credits.</td><td>Credits, 1 per grid point</td><td>Location bands, part of a bigger suite</td><td>Credits, 1 per grid point</td></tr>
+          <tr><th>Unused scans</th><td class="us">Nothing expires</td><td>Credits expire each cycle</td><td>No credit expiry shown</td><td>Credits expire each period</td></tr>
+          <tr><th>White-label reports</th><td class="us">Every plan, from $29</td><td>Premium only, $199.99+</td><td>Included</td><td>Share links included</td></tr>
+          <tr><th>Fix list, not just a map</th><td class="us">Yes — rival named, fixes listed</td><td>Thin, per reviews</td><td>Suite tools, sold apart</td><td>No</td></tr>
+          <tr><th>Free way in</th><td class="us">Free 5×5 scan, no signup</td><td>100 free credits</td><td>14-day trial</td><td>200 trial credits</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">BrightLocal and Whitespark are good, older tools with more than grids in the box. If you only need the grid and hate credits, that is the gap GridRank fills. Read the <a href="/local-falcon-alternative.html">Local Falcon alternative breakdown</a> with the credit calculator.</p>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Flat pricing. Pick by locations.</h2>
+      <p>Annual plans get 2 months free. Every plan has white-label report links and rank-drop alerts. Paid plans open soon — join the waitlist below and we will email you first.</p>
+    </div>
+    <div class="pricing">
+      <div class="plan">
+        <h3>Starter</h3>
+        <div class="price">$29<small>/mo</small></div>
+        <p>For one business or a few clients.</p>
+        <ul>
+          <li>Up to 5 locations</li>
+          <li>5 keywords per location</li>
+          <li>Weekly 7×7 scans</li>
+          <li>White-label report links</li>
+          <li>Rank-drop alerts</li>
+        </ul>
+        <a class="btn ghost" href="#waitlist">Join the waitlist</a>
+      </div>
+      <div class="plan featured">
+        <h3>Growth</h3>
+        <div class="price">$59<small>/mo</small></div>
+        <p>For agencies with a client roster.</p>
+        <ul>
+          <li>Up to 15 locations</li>
+          <li>5 keywords per location</li>
+          <li>Weekly scans, on demand too</li>
+          <li>Competitor comparison</li>
+          <li>Fix-list insights</li>
+        </ul>
+        <a class="btn" href="#waitlist">Join the waitlist</a>
+      </div>
+      <div class="plan">
+        <h3>Agency</h3>
+        <div class="price">$99<small>/mo</small></div>
+        <p>For teams running many clients.</p>
+        <ul>
+          <li>Up to 40 locations</li>
+          <li>10 keywords per location</li>
+          <li>Daily scans for key locations</li>
+          <li>Multi-client dashboard</li>
+          <li>White-label reports</li>
+        </ul>
+        <a class="btn ghost" href="#waitlist">Join the waitlist</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="intro"><h2>Plain answers</h2></div>
+    <div class="faq">
+      <details><summary>What is a geo-grid rank scan?</summary>
+        <p>Instead of checking your Google Maps rank from one place, we check from many points spread over your area and pin each rank on a map. You see where you are strong, where you are weak, and who beats you there. The <a href="/geo-grid-rank-tracker.html">geo-grid guide</a> explains it in full.</p></details>
+      <details><summary>Why no credits?</summary>
+        <p>Credits make every scan a spending choice, and unused ones expire. Agencies told reviewers that is their top complaint with the big tools. A flat price is easier to plan around, for you and for us.</p></details>
+      <details><summary>Who is GridRank for?</summary>
+        <p>Local SEO agencies who show clients proof the work is paying off, and owners who want to see their real map, not one lucky number. <a href="/rank-tracker-for-plumbers.html">Plumbers</a> are a good example: most jobs come from the top 3 on the map.</p></details>
+      <details><summary>Does GridRank promise higher rankings?</summary>
+        <p>No. Nobody honest can promise that. GridRank shows you the truth about where you rank and what to fix first. The fixing is still real work: reviews, photos, categories, and a complete profile.</p></details>
+      <details><summary>When do paid plans open?</summary>
+        <p>Soon. The free scan works now, and the waitlist gets first access. We would rather open with the scans proven than sell first and fix later.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="waitlist">
+  <div class="wrap">
+    <div>
+      <h2>Get first access</h2>
+      <p>Join the waitlist and we will email you when paid plans open. One email, no spam, no selling your address.</p>
+    </div>
+    <div>
+      <form class="waitlist-form">
+        <input type="email" placeholder="you@company.com" aria-label="Email address" required>
+        <button class="btn" type="submit">Join waitlist</button>
+      </form>
+      <p class="form-msg" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© <span id="year"></span> GridRank. Sample maps are labeled sample. We never invent results.</span>
+    <nav>
+      <a href="/local-falcon-alternative.html">Local Falcon alternative</a>
+      <a href="/geo-grid-rank-tracker.html">Geo-grid rank tracker</a>
+      <a href="/rank-tracker-for-plumbers.html">Rank tracker for plumbers</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>
