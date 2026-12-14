@@ -14,18 +14,28 @@
 <header class="site">
   <div class="wrap">
     <a class="logo" href="index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>GridRank</a>
-    <nav class="main">
-      <a href="index.html#how">How it works</a>
+    <nav class="main" aria-label="Main">
+      <a href="index.html#scan">Free scan</a>
       <a href="index.html#compare">Compare</a>
-      <a href="index.html#pricing">Pricing</a>
-      <a href="local-falcon-alternative.html">Local Falcon alternative</a>
-      <a href="geo-grid-rank-tracker.html">Geo-grid guide</a>
+      <a href="index.html#geo">Geo grid</a>
+      <a href="index.html#dashboard">Dashboard</a>
     </nav>
-    <a class="btn small" href="index.html#scan">Free scan</a>
+    <div class="head-actions">
+      <a class="btn black small" href="index.html#waitlist">Waitlist</a>
+      <a class="btn small" href="index.html#scan">Free scan</a>
+      <button class="hamburger" type="button" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html#scan">Free scan</a>
+    <a href="index.html#compare">Compare</a>
+    <a href="index.html#geo">Geo grid</a>
+    <a href="index.html#dashboard">Dashboard</a>
+    <a href="index.html#waitlist">Waitlist</a>
   </div>
 </header>
 
-<div class="hero"><div class="wrap">
+<div class="page-hero"><div class="wrap">
   <div>
     <h1>What is a geo-grid rank tracker?</h1>
     <p class="lede">It checks your Google Maps rank from many points spread over your area, not just one. Each point gets a pin with your rank there. The map shows where customers see you, and where you disappear.</p>
@@ -34,7 +44,7 @@
   </div>
   <div class="map-panel">
     <div class="map-head"><strong>One business, 49 answers</strong><span class="sample-tag">Sample data</span></div>
-    <div class="map-body"><div id="hero-grid" class="pin-grid g7"></div></div>
+    <div class="map-body"><div class="pin-grid g7" data-sample-grid></div></div>
     <div class="legend">
       <span><i class="t"></i>#1–3</span><span><i class="m"></i>#4–10</span>
       <span><i class="l"></i>#11–20</span><span><i class="n"></i>Not found</span>
