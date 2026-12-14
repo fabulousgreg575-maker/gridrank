@@ -239,7 +239,7 @@ html{scroll-behavior:auto}
 .btn.black{background:linear-gradient(180deg,#151515,#000);border-color:rgba(245,239,224,.35)}
 .btn.black:hover{border-color:rgba(52,211,153,.7)}
 /* white-label report pins back to report scale */
-.report .mini-grid{max-width:340px;margin:18px auto}
+.report .mini-grid{max-width:240px;margin:18px auto}
 .report .mini-grid i{font-size:.62rem;box-shadow:inset 0 -3px 6px rgba(0,0,0,.18)}
 /* hero + panel dissolve at the bottom instead of a hard cut */
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:150px;z-index:1;pointer-events:none;
